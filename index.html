@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 张明轩 (Spencer Gabor Style)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root { --bg: #F4F4F0; --black: #000; --yellow: #F9D142; --pink: #F984AF; --blue: #4D96FF; }
+        body { cursor: none; background-color: var(--bg); color: var(--black); font-family: 'Noto Sans SC', sans-serif; }
+        
+        .cursor-dot { width: 12px; height: 12px; background: var(--black); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hover-active { transform: translate(-50%, -50%) scale(4); background: var(--yellow); mix-blend-mode: difference; }
+        
+        .border-b-brutal { border-bottom: 4px solid var(--black); }
+        .border-r-brutal { border-right: 4px solid var(--black); }
+        .grid-brutal { border: 4px solid var(--black); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="cursor-dot" id="cursor"></div>
+
+    <!-- 导航栏 -->
+    <nav class="flex justify-between items-center px-8 py-6 border-b-brutal sticky top-0 bg-[var(--bg)] z-50">
+        <a href="#" class="text-4xl font-black tracking-tighter hover-trigger uppercase">Zhang<span class="text-[var(--pink)]">.</span></a>
+        <div class="flex gap-8 font-black uppercase text-sm">
+            <a href="#about" class="hover-trigger border-b-2 border-transparent hover:border-black">About</a>
+            <a href="#exp" class="hover-trigger border-b-2 border-transparent hover:border-black">Experience</a>
+            <a href="#contact" class="hover-trigger border-b-2 border-transparent hover:border-black">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero 区 -->
+    <section id="about" class="px-8 py-20">
+        <h1 class="text-[16vw] font-black leading-[0.85] uppercase tracking-tighter">
+            Resort <br> <span class="text-[var(--blue)]">Operator</span>
+        </h1>
+        <div class="mt-12 max-w-2xl border-l-4 border-[var(--black)] pl-6">
+            <p class="text-2xl font-bold uppercase">总经理助理 / 文旅运营专家</p>
+            <p class="text-lg mt-4 font-medium opacity-80">5 年高端度假区管理经验，擅长将复杂的运营流程通过极简的管理策略转化为高增长绩效。致力于解决运营痛点，创造极致宾客体验。</p>
+        </div>
+    </section>
+
+    <!-- 经历板块 -->
+    <section id="exp" class="border-t-brutal">
+        <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="p-10 border-r-brutal border-b-brutal hover-trigger cursor-none">
+                <div class="text-xs font-black mb-4 uppercase text-[var(--pink)]">2021 - Present</div>
+                <h2 class="text-4xl font-black mb-6 uppercase">星海湾国际度假区</h2>
+                <p class="text-lg font-bold">协助总经理统筹二期开发及整体运营流程优化，将宾客满意度从 88% 提升至 96%。</p>
+            </div>
+            <div class="p-10 border-b-brutal hover-trigger cursor-none">
+                <div class="text-xs font-black mb-4 uppercase text-[var(--blue)]">2019 - 2021</div>
+                <h2 class="text-4xl font-black mb-6 uppercase">绿洲隐世酒店</h2>
+                <p class="text-lg font-bold">负责前厅与房务部管理，优化供应链管理，成功降低年度运营成本 15%。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区 -->
+    <section id="contact" class="px-8 py-32 bg-[var(--yellow)]">
+        <h2 class="text-[12vw] font-black uppercase tracking-tighter mb-10">Let's build<br>something.</h2>
+        <a href="mailto:z@example.com" class="inline-block px-10 py-5 bg-[var(--black)] text-[var(--yellow)] font-black text-xl hover:translate-x-2 hover:translate-y-2 transition-transform shadow-[4px_4px_0px_var(--black)] hover-trigger">
+            GET IN TOUCH →
+        </a>
+    </section>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // 交互触发特效：悬停文字时放大并变色
+        document.querySelectorAll('.hover-trigger').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover-active'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover-active'));
+        });
+    </script>
+</body>
+</html>
