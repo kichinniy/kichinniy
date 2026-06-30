@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 张三</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* 简单的淡入动画 */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 为不同区块设置不同的动画延迟 */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#111827', // 非常深的灰/黑，用于强调
+                        secondary: '#4b5563', // 中灰，用于次要文本
+                        accent: '#3b82f6', // 蓝色，用于链接或少量点缀 (这里尽量少用，保持极简)
+                        bg: '#fafafa', // 整体背景
+                        card: '#ffffff' // 卡片背景
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg text-primary min-h-screen selection:bg-gray-200 selection:text-black">
+
+    <main class="max-w-3xl mx-auto px-6 py-16 md:py-24 space-y-24">
+
+        <!-- Header / 个人简介区 -->
+        <header class="fade-in space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-semibold tracking-tight">张三</h1>
+                    <p class="text-xl text-secondary mt-2">前端开发工程师</p>
+                </div>
+                <!-- 头像占位图，你可以替换为自己的照片 -->
+                <div class="w-24 h-24 rounded-full bg-gray-200 overflow-hidden shadow-sm flex-shrink-0 border border-gray-100">
+                     <img src="https://placehold.co/200x200/e2e8f0/475569?text=ZS" alt="Profile" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 text-sm text-secondary">
+                <a href="mailto:contact@example.com" class="flex items-center gap-1.5 hover:text-primary transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i> contact@example.com
+                </a>
+                <a href="#" class="flex items-center gap-1.5 hover:text-primary transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i> github.com/zhangsan
+                </a>
+                <span class="flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> 北京, 中国
+                </span>
+            </div>
+        </header>
+
+        <!-- 关于我 -->
+        <section class="fade-in delay-100 space-y-4">
+            <h2 class="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <i data-lucide="user" class="w-5 h-5 text-gray-400"></i> 关于我
+            </h2>
+            <p class="text-secondary leading-relaxed">
+                热爱技术，专注于构建用户体验优秀的 Web 应用。拥有 5 年前端开发经验，熟练掌握 React、Vue 等主流框架。
+                对代码质量有较高要求，喜欢追求极简的设计和高效的实现方案。在业余时间，我喜欢参与开源项目并撰写技术博客。
+            </p>
+        </section>
+
+        <!-- 核心技能 -->
+        <section class="fade-in delay-200 space-y-4">
+            <h2 class="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <i data-lucide="code" class="w-5 h-5 text-gray-400"></i> 核心技能
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-y-3 gap-x-6 text-secondary">
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> JavaScript (ES6+)</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> TypeScript</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> React / Next.js</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> Vue / Nuxt.js</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> HTML5 / CSS3</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> Tailwind CSS</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> Node.js (基础)</div>
+                <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gray-300"></span> Git & CI/CD</div>
+            </div>
+        </section>
+
+        <!-- 工作经历 -->
+        <section class="fade-in delay-300 space-y-6">
+            <h2 class="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <i data-lucide="briefcase" class="w-5 h-5 text-gray-400"></i> 工作经历
+            </h2>
+            
+            <div class="space-y-8">
+                <!-- 经历项 1 -->
+                <div class="relative pl-4 before:content-[''] before:absolute before:left-0 before:top-2 before:w-1 before:h-1 before:bg-gray-400 before:rounded-full">
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between mb-2">
+                        <h3 class="font-medium text-lg">高级前端工程师 @ 某知名互联网公司</h3>
+                        <span class="text-sm text-gray-500 tabular-nums">2021.03 - 至今</span>
+                    </div>
+                    <ul class="list-none space-y-2 text-secondary text-sm">
+                        <li class="relative pl-3 before:content-['-'] before:absolute before:left-0 before:text-gray-400">负责核心业务后台管理系统的重构与迭代，从 Vue2 迁移至 Vue3 + Vite，显著提升开发和构建效率。</li>
+                        <li class="relative pl-3 before:content-['-'] before:absolute before:left-0 before:text-gray-400">开发并维护内部基础 UI 组件库，提升了团队代码复用率，确保多产品线视觉统一。</li>
+                        <li class="relative pl-3 before:content-['-'] before:absolute before:left-0 before:text-gray-400">主导性能优化项目，首屏加载时间降低 40%，页面交互流畅度明显提升。</li>
+                    </ul>
+                </div>
+
+                <!-- 经历项 2 -->
+                <div class="relative pl-4 before:content-[''] before:absolute before:left-0 before:top-2 before:w-1 before:h-1 before:bg-gray-400 before:rounded-full">
+                    <div class="flex flex-col md:flex-row md:items-baseline md:justify-between mb-2">
+                        <h3 class="font-medium text-lg">前端开发工程师 @ 某创业科技公司</h3>
+                        <span class="text-sm text-gray-500 tabular-nums">2018.07 - 2021.02</span>
+                    </div>
+                    <ul class="list-none space-y-2 text-secondary text-sm">
+                        <li class="relative pl-3 before:content-['-'] before:absolute before:left-0 before:text-gray-400">参与开发公司主打 SaaS 产品的响应式 Web 界面，基于 React 体系。</li>
+                        <li class="relative pl-3 before:content-['-'] before:absolute before:left-0 before:text-gray-400">与设计师密切配合，高保真还原设计稿，确保了良好的跨浏览器兼容性。</li>
+                        <li class="relative pl-3 before:content-['-'] before:absolute before:left-0 before:text-gray-400">实现复杂的数据可视化图表，帮助客户更好地分析数据。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 项目经验 -->
+        <section class="fade-in delay-400 space-y-6">
+            <h2 class="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <i data-lucide="folder-open" class="w-5 h-5 text-gray-400"></i> 开源 / 个人项目
+            </h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 项目卡片 1 -->
+                <a href="#" class="block p-5 bg-card border border-gray-100 rounded-xl hover:shadow-md hover:border-gray-200 transition-all group">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-medium group-hover:text-black transition-colors">Minimalist UI</h3>
+                        <i data-lucide="external-link" class="w-4 h-4 text-gray-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <p class="text-sm text-secondary mb-4 line-clamp-2">基于 React 和 Tailwind CSS 构建的极简风格无头组件库，致力于提供高定制性的基础组件。</p>
+                    <div class="flex gap-2 text-xs text-gray-500">
+                        <span class="bg-gray-100 px-2 py-1 rounded-md">React</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded-md">Tailwind</span>
+                    </div>
+                </a>
+
+                <!-- 项目卡片 2 -->
+                <a href="#" class="block p-5 bg-card border border-gray-100 rounded-xl hover:shadow-md hover:border-gray-200 transition-all group">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-medium group-hover:text-black transition-colors">Personal Blog</h3>
+                        <i data-lucide="external-link" class="w-4 h-4 text-gray-400 group-hover:text-black transition-colors"></i>
+                    </div>
+                    <p class="text-sm text-secondary mb-4 line-clamp-2">使用 Next.js 构建的个人博客系统，支持 Markdown 渲染和深色模式，静态生成带来极速体验。</p>
+                    <div class="flex gap-2 text-xs text-gray-500">
+                        <span class="bg-gray-100 px-2 py-1 rounded-md">Next.js</span>
+                        <span class="bg-gray-100 px-2 py-1 rounded-md">MDX</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="fade-in delay-400 pt-8 pb-4 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+            <p>&copy; 2026 张三. 保持热爱，奔赴山海.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-gray-600 transition-colors">Twitter</a>
+                <a href="#" class="hover:text-gray-600 transition-colors">LinkedIn</a>
+                <a href="#" class="hover:text-gray-600 transition-colors">Juejin</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // 初始化 Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
